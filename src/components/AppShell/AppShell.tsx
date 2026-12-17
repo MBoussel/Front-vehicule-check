@@ -61,16 +61,12 @@ function AppShell() {
         >
           Contrats
         </NavLink>
-        <NavLink
-  to="/dashboard"
-  className={({ isActive }) =>
-    isActive
-      ? "app-shell__nav-link app-shell__nav-link--active"
-      : "app-shell__nav-link"
-  }
->
-  Dashboard
-</NavLink>
+        {user?.role === "admin" ? (
+          <>
+            <NavLink to="/dashboard" className={({ isActive }) => isActive ? "app-shell__nav-link app-shell__nav-link--active" : "app-shell__nav-link"}>Dashboard</NavLink>
+            <NavLink to="/users" className={({ isActive }) => isActive ? "app-shell__nav-link app-shell__nav-link--active" : "app-shell__nav-link"}>Agents</NavLink>
+          </>
+        ) : null}
       </nav>
 
       <main className="app-shell__main">

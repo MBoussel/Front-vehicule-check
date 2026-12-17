@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "../../hooks/useAuth";
 import { Link } from "react-router-dom";
 
 import { getVehicles } from "../../api/vehicleApi";
@@ -40,6 +41,8 @@ function formatFuelType(fuelType: Vehicle["fuel_type"]): string {
 }
 
 function VehicleListPage() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
@@ -69,9 +72,7 @@ function VehicleListPage() {
           <h2 className="vehicle-list-page__title">Véhicules</h2>
         </div>
 
-        <Link to="/vehicles/new" className="vehicle-list-page__add-button">
-          Ajouter un véhicule
-        </Link>
+        {isAdmin ? <Link to="/vehicles/new" className="vehicle-list-page__add-button">Ajouter un véhicule</Link> : null}
       </header>
 
       {isLoading ? <p className="vehicle-list-page__state">Chargement...</p> : null}
@@ -83,9 +84,7 @@ function VehicleListPage() {
       {!isLoading && !errorMessage && vehicles.length === 0 ? (
         <div className="vehicle-list-page__empty">
           <p className="vehicle-list-page__state">Aucun véhicule enregistré pour le moment.</p>
-          <Link to="/vehicles/new" className="vehicle-list-page__empty-button">
-            Créer le premier véhicule
-          </Link>
+          {isAdmin ? <Link to="/vehicles/new" className="vehicle-list-page__empty-button">Créer le premier véhicule</Link> : null}
         </div>
       ) : null}
 

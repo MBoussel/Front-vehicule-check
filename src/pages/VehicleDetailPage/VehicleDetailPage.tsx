@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "../../hooks/useAuth";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { deleteVehicle, getVehicleById } from "../../api/vehicleApi";
@@ -42,6 +43,8 @@ function formatFuel(fuelType: Vehicle["fuel_type"]) {
 }
 
 function VehicleDetailPage() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
   const { vehicleId } = useParams();
   const navigate = useNavigate();
 
@@ -222,24 +225,16 @@ function VehicleDetailPage() {
 
         <article className="vehicle-detail-page__card">
           <h3>Actions</h3>
-
           <div className="vehicle-detail-page__actions">
-            <Link to={`/vehicles/${vehicle.id}/edit`} className="vehicle-detail-page__primary-button">
-              Modifier
-            </Link>
-
-            <button
-              type="button"
-              className="vehicle-detail-page__danger-button"
-              onClick={handleDelete}
-              disabled={isDeleting}
-            >
-              {isDeleting ? "Suppression..." : "Supprimer"}
-            </button>
-
-            <Link to="/vehicles" className="vehicle-detail-page__secondary-button">
-              Retour liste
-            </Link>
+            {isAdmin ? (
+              <>
+                <Link to={`/vehicles/${vehicle.id}/edit`} className="vehicle-detail-page__primary-button">Modifier</Link>
+                <button type="button" className="vehicle-detail-page__danger-button" onClick={handleDelete} disabled={isDeleting}>
+                  {isDeleting ? "Suppression..." : "Supprimer"}
+                </button>
+              </>
+            ) : null}
+            <Link to="/vehicles" className="vehicle-detail-page__secondary-button">Retour liste</Link>
           </div>
         </article>
       </div>

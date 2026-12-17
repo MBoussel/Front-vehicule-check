@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
+import type { ReactNode } from "react";
 
 import AppShell from "../components/AppShell/AppShell";
 import { useAuth } from "../hooks/useAuth";
@@ -20,6 +21,7 @@ import ContractClosePage from "../pages/ContractClosePage/ContractClosePage";
 import CheckCreatePage from "../pages/CheckCreatePage/CheckCreatePage";
 import CheckDetailPage from "../pages/CheckDetailPage/CheckDetailPage";
 import DashboardPage from "../pages/DashboardPage/DashboardPage";
+import UserManagementPage from "../pages/UserManagementPage/UserManagementPage";
 
 
 function ProtectedLayout() {
@@ -34,6 +36,13 @@ function ProtectedLayout() {
   }
 
   return <AppShell />;
+}
+
+function AdminOnlyRoute({ children }: { children: ReactNode }) {
+  const { user, isLoading } = useAuth();
+  if (isLoading) return <div style={{ padding: "24px", color: "#f3f4f6" }}>Chargement...</div>;
+  if (user?.role !== "admin") return <Navigate to="/" replace />;
+  return <>{children}</>;
 }
 
 function PublicOnlyRoute() {
@@ -63,9 +72,9 @@ export const router = createBrowserRouter([
 
       // VEHICLES
       { path: "vehicles", element: <VehicleListPage /> },
-      { path: "vehicles/new", element: <VehicleCreatePage /> },
+      { path: "vehicles/new", element: <AdminOnlyRoute><VehicleCreatePage /></AdminOnlyRoute> },
       { path: "vehicles/:vehicleId", element: <VehicleDetailPage /> },
-      { path: "vehicles/:vehicleId/edit", element: <VehicleEditPage /> },
+      { path: "vehicles/:vehicleId/edit", element: <AdminOnlyRoute><VehicleEditPage /></AdminOnlyRoute> },
 
       // CONTRACTS
       { path: "contracts", element: <ContractListPage /> },
@@ -79,7 +88,8 @@ export const router = createBrowserRouter([
       { path: "checks/:checkId", element: <CheckDetailPage /> },
 
       //DASHBOARD
-      {path:"/dashboard", element: <DashboardPage />} 
+      { path: "dashboard", element: <AdminOnlyRoute><DashboardPage /></AdminOnlyRoute> },
+      { path: "users", element: <AdminOnlyRoute><UserManagementPage /></AdminOnlyRoute> } 
     ],
   },
 ]);

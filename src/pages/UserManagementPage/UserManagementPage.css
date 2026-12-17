@@ -1,0 +1,24 @@
+.user-management { display: grid; gap: 22px; }
+.user-management__header h2 { margin: 4px 0 6px; }
+.user-management__eyebrow { margin: 0; color: var(--muted, #94a3b8); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.user-management__header p:last-child { color: var(--muted, #94a3b8); margin: 0; }
+.user-management__layout { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.user-management__form, .user-management__list { background: var(--surface, #111827); border: 1px solid var(--border, #334155); border-radius: 16px; padding: 20px; }
+.user-management__form { display: grid; gap: 13px; }
+.user-management__form h3, .user-management__list h3 { margin: 0 0 4px; }
+.user-management__form label { display: grid; gap: 6px; font-size: .88rem; }
+.user-management__form input, .user-management__form select { width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid var(--border, #475569); border-radius: 9px; padding: 10px 11px; background: var(--background, #0f172a); color: inherit; }
+.user-management__form-actions, .user-management__user-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.user-management button { border: 0; border-radius: 9px; padding: 9px 12px; cursor: pointer; background: var(--accent, #2563eb); color: white; }
+.user-management button:disabled { opacity: .6; cursor: wait; }
+.user-management .user-management__secondary { background: transparent; border: 1px solid var(--border, #475569); }
+.user-management__list { display: grid; gap: 12px; }
+.user-management__user { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--border, #334155); }
+.user-management__user:last-child { border-bottom: 0; }
+.user-management__user > div:first-child { display: grid; gap: 3px; min-width: 0; }
+.user-management__user span, .user-management__user small { color: var(--muted, #94a3b8); overflow-wrap: anywhere; }
+.user-management__user-actions button { font-size: .82rem; }
+.user-management .user-management__danger { background: #991b1b; }
+.user-management__message { padding: 10px 12px; border-radius: 9px; background: rgba(22, 163, 74, .12); }
+.user-management__message--error { background: rgba(220, 38, 38, .12); color: #fca5a5; }
+@media (max-width: 760px) { .user-management__layout { grid-template-columns: 1fr; } .user-management__user { align-items: flex-start; flex-direction: column; } }

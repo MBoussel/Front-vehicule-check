@@ -14,6 +14,7 @@ export interface RentalContract {
   id: number;
   contract_number: string;
   vehicle_id: number;
+  created_by?: number | null;
 
   source?: ContractSource;
 is_external?: boolean;
