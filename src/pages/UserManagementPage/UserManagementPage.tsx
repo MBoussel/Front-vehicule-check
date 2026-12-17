@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useAuth } from "../../hooks/useAuth";
 import {
   createUser,
   deleteUser,
@@ -18,6 +19,7 @@ const emptyForm = {
 };
 
 function UserManagementPage() {
+  const { user: currentUser } = useAuth();
   const [users, setUsers] = useState<ManagedUser[]>([]);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -26,7 +28,7 @@ function UserManagementPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  async function loadUsers() {
+  const loadUsers = useCallback(async () => {
     setIsLoading(true);
     try {
       setUsers(await getUsers());
@@ -36,11 +38,11 @@ function UserManagementPage() {
     } finally {
       setIsLoading(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
     void loadUsers();
-  }, []);
+  }, [loadUsers]);
 
   function resetForm() {
     setForm(emptyForm);
@@ -142,7 +144,7 @@ function UserManagementPage() {
               </div>
               <div className="user-management__user-actions">
                 <button type="button" onClick={() => startEdit(user)}>Modifier</button>
-                <button type="button" className="user-management__danger" onClick={() => void handleDelete(user)}>Supprimer</button>
+                {user.id !== currentUser?.id ? <button type="button" className="user-management__danger" onClick={() => void handleDelete(user)}>Supprimer</button> : null}
               </div>
             </article>
           ))}
