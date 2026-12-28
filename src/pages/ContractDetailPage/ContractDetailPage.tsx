@@ -602,21 +602,6 @@ function ContractDetailPage() {
                   </label>
                 </div>
 
-                {contract.id === 80 ? (
-        <div className="contract-detail-page__actions">
-          <button
-            type="button"
-            className="contract-detail-page__secondary-button"
-            onClick={() => void handleDownloadCombinedPdf()}
-            disabled={isDownloadingCombinedPdf}
-          >
-            {isDownloadingCombinedPdf
-              ? "Téléchargement du PDF combiné..."
-              : "Télécharger le PDF signé (photos du check #65)"}
-          </button>
-        </div>
-      ) : null}
-
       <div className="contract-detail-page__actions">
                   <button
                     type="submit"
@@ -872,6 +857,21 @@ function ContractDetailPage() {
         <p className="contract-detail-page__state contract-detail-page__state--error">
           {errorMessage}
         </p>
+      ) : null}
+
+      {contract.id === 80 ? (
+        <div className="contract-detail-page__actions">
+          <button
+            type="button"
+            className="contract-detail-page__secondary-button"
+            onClick={() => void handleDownloadCombinedPdf()}
+            disabled={isDownloadingCombinedPdf}
+          >
+            {isDownloadingCombinedPdf
+              ? "Téléchargement du PDF combiné..."
+              : "Télécharger le PDF signé (photos du check #65)"}
+          </button>
+        </div>
       ) : null}
 
       <div className="contract-detail-page__actions">
