@@ -37,22 +37,6 @@ export async function downloadCheckPdf(checkId: number): Promise<void> {
   triggerBrowserDownload(response.data, fileName);
 }
 
-export async function downloadCombinedCheckPdf(
-  checkId: number,
-  photosCheckId: number,
-): Promise<void> {
-  const response = await http.get<Blob>(
-    `/checks/${checkId}/pdf/with-photos-from/${photosCheckId}`,
-    { responseType: "blob" },
-  );
-
-  const fileName =
-    extractFileNameFromContentDisposition(response.headers["content-disposition"]) ??
-    `check-${checkId}-photos-check-${photosCheckId}.pdf`;
-
-  triggerBrowserDownload(response.data, fileName);
-}
-
 export async function uploadCheckPhoto(
   checkId: number,
   file: File,
