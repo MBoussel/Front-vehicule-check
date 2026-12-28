@@ -7,7 +7,7 @@ import {
 } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-import { downloadCheckPdf } from "../../api/checkApi";
+import { downloadCheckPdf, downloadCombinedCheckPdf } from "../../api/checkApi";
 import {
   getContractById,
   getContractClosure,
@@ -98,6 +98,7 @@ function ContractDetailPage() {
   const [successMessage, setSuccessMessage] = useState("");
 
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
+  const [isDownloadingCombinedPdf, setIsDownloadingCombinedPdf] = useState(false);
   const [isSavingLicense, setIsSavingLicense] = useState(false);
   const [isSavingSecondaryDriver, setIsSavingSecondaryDriver] = useState(false);
   const [isUploadingPrimaryLicense, setIsUploadingPrimaryLicense] = useState(false);
@@ -289,6 +290,20 @@ function ContractDetailPage() {
       setErrorMessage("Impossible de mettre à jour le conducteur secondaire.");
     } finally {
       setIsSavingSecondaryDriver(false);
+    }
+  }
+
+  async function handleDownloadCombinedPdf() {
+    try {
+      setIsDownloadingCombinedPdf(true);
+      setErrorMessage("");
+      setSuccessMessage("");
+      await downloadCombinedCheckPdf(66, 65);
+      setSuccessMessage("PDF combiné téléchargé.");
+    } catch {
+      setErrorMessage("Impossible de télécharger le PDF combiné.");
+    } finally {
+      setIsDownloadingCombinedPdf(false);
     }
   }
 
@@ -587,7 +602,22 @@ function ContractDetailPage() {
                   </label>
                 </div>
 
-                <div className="contract-detail-page__actions">
+                {contract.id === 80 ? (
+        <div className="contract-detail-page__actions">
+          <button
+            type="button"
+            className="contract-detail-page__secondary-button"
+            onClick={() => void handleDownloadCombinedPdf()}
+            disabled={isDownloadingCombinedPdf}
+          >
+            {isDownloadingCombinedPdf
+              ? "Téléchargement du PDF combiné..."
+              : "Télécharger le PDF signé (photos du check #65)"}
+          </button>
+        </div>
+      ) : null}
+
+      <div className="contract-detail-page__actions">
                   <button
                     type="submit"
                     className="contract-detail-page__primary-button"
