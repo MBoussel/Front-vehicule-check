@@ -882,14 +882,22 @@ function ContractDetailPage() {
                 Reprendre l’état des lieux de départ
               </Link>
             ) : (
-              <button
-                type="button"
-                className="contract-detail-page__primary-button"
-                onClick={() => void handleDownloadPdf(departureCheck.id)}
-                disabled={isDownloadingPdf}
-              >
-                {isDownloadingPdf ? "Téléchargement..." : "Télécharger le PDF départ"}
-              </button>
+              <>
+                <Link
+                  to={`/checks/${departureCheck.id}`}
+                  className="contract-detail-page__secondary-button"
+                >
+                  Voir / signer le Check de départ
+                </Link>
+                <button
+                  type="button"
+                  className="contract-detail-page__primary-button"
+                  onClick={() => void handleDownloadPdf(departureCheck.id)}
+                  disabled={isDownloadingPdf}
+                >
+                  {isDownloadingPdf ? "Téléchargement..." : "Télécharger le PDF départ"}
+                </button>
+              </>
             )}
 
             {departureCheck?.status === "completed" && !returnCheck ? (
@@ -911,14 +919,22 @@ function ContractDetailPage() {
             ) : null}
 
             {returnCheck?.status === "completed" ? (
-              <button
-                type="button"
-                className="contract-detail-page__secondary-button"
-                onClick={() => void handleDownloadPdf(returnCheck.id)}
-                disabled={isDownloadingPdf}
-              >
-                {isDownloadingPdf ? "Téléchargement..." : "Télécharger le PDF retour"}
-              </button>
+              <>
+                <Link
+                  to={`/checks/${returnCheck.id}`}
+                  className="contract-detail-page__secondary-button"
+                >
+                  Voir / signer le Check de retour
+                </Link>
+                <button
+                  type="button"
+                  className="contract-detail-page__secondary-button"
+                  onClick={() => void handleDownloadPdf(returnCheck.id)}
+                  disabled={isDownloadingPdf}
+                >
+                  {isDownloadingPdf ? "Téléchargement..." : "Télécharger le PDF retour"}
+                </button>
+              </>
             ) : null}
           </>
         )}
