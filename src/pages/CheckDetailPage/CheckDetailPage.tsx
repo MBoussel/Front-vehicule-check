@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 
 import {
   downloadCheckPdf,
-  downloadCombinedCheckPdf,
   getCheckById,
 } from "../../api/checkApi";
 import CheckFinalizeSection from "../../components/Check/CheckFinalizeSection";
@@ -68,7 +67,6 @@ export default function CheckDetailPage() {
   const [check, setCheck] = useState<Check | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
-  const [isDownloadingCombinedPdf, setIsDownloadingCombinedPdf] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
@@ -108,20 +106,6 @@ export default function CheckDetailPage() {
 
   const isCompleted = check?.status === "completed";
   const canDownloadPdf = Boolean(check && isCompleted);
-
-  async function handleDownloadCombinedPdf() {
-    if (!check || check.id !== 66 || check.contract_id !== 80) return;
-
-    try {
-      setIsDownloadingCombinedPdf(true);
-      setErrorMessage("");
-      await downloadCombinedCheckPdf(66, 65);
-    } catch (error: any) {
-      setErrorMessage(extractApiErrorMessage(error));
-    } finally {
-      setIsDownloadingCombinedPdf(false);
-    }
-  }
 
   async function handleDownloadPdf() {
     if (!check || !canDownloadPdf) return;
@@ -204,18 +188,6 @@ export default function CheckDetailPage() {
             </button>
           )}
 
-          {check.id === 66 && check.contract_id === 80 ? (
-            <button
-              type="button"
-              className="check-detail-page__secondary-button"
-              onClick={handleDownloadCombinedPdf}
-              disabled={isDownloadingCombinedPdf}
-            >
-              {isDownloadingCombinedPdf
-                ? "Préparation du PDF combiné..."
-                : "Télécharger le PDF combiné (photos du check #65)"}
-            </button>
-          ) : null}
         </div>
       </header>
 
